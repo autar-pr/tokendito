@@ -11,10 +11,11 @@ ENV PIP_DISABLE_PIP_VERSION_CHECK=1
 ENV PIP_ROOT_USER_ACTION=ignore
 
 # Install pip requirements
-COPY . /app
+COPY requirements.txt requirements-dev.txt /app/
 RUN apk add --update --no-cache shadow && \
     rm -rf /var/cache/apk/* && \
     python3 -m pip install -r /app/requirements.txt
+COPY . /app
 
 WORKDIR /app
 
